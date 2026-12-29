@@ -1,0 +1,5 @@
+# Port override: host 3001 is occupied by another container; remap Grafana to 3002.
+services:
+  grafana:
+    ports:
+      - "3002:3000"
