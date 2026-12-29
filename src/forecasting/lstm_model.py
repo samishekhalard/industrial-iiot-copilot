@@ -6,7 +6,8 @@ Anomaly = reconstruction error > threshold (mean + k*std on training data).
 """
 
 from dataclasses import dataclass
-from typing import List, Tuple, Optional
+from typing import List
+
 import numpy as np
 
 
@@ -65,11 +66,6 @@ class SimpleLSTMAnomalyDetector:
         else:
             confidence = max(0.01, 1.0 - error / max(threshold, 1e-6))
 
-        fault_map = {
-            "temperature": "OVERHEATING",
-            "vibration": "VIBRATION",
-            "pressure": "PRESSURE_DROP",
-        }
         predicted_fault = "BEARING_WEAR" if is_anomaly else "NONE"
 
         return AnomalyResult(
@@ -92,10 +88,10 @@ class SimpleLSTMAnomalyDetector:
     ) -> dict:
         results = [self.predict(s) for s in sequences]
         preds = [r.is_anomaly for r in results]
-        tp = sum(p and l for p, l in zip(preds, labels))
-        fp = sum(p and not l for p, l in zip(preds, labels))
-        fn = sum(not p and l for p, l in zip(preds, labels))
-        tn = sum(not p and not l for p, l in zip(preds, labels))
+        tp = sum(p and lbl for p, lbl in zip(preds, labels))
+        fp = sum(p and not lbl for p, lbl in zip(preds, labels))
+        fn = sum(not p and lbl for p, lbl in zip(preds, labels))
+        tn = sum(not p and not lbl for p, lbl in zip(preds, labels))
 
         precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0
         recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0

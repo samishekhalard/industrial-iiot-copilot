@@ -9,10 +9,10 @@
 
 | Metric | Value |
 |---|---|
-| Anomaly Detection Accuracy | **1.000** |
-| Anomaly Precision | **1.000** |
-| Anomaly Recall | **1.000** |
-| Anomaly F1 | **1.000** |
+| Anomaly Detection Accuracy | **0.950** (n=100, synthetic sliding-window test) |
+| Anomaly Precision | **0.909** (5 false positives / 55 predicted) |
+| Anomaly Recall | **1.000** (0 missed faults) |
+| Anomaly F1 | **0.952** |
 | Model Fit Time | **0.5 ms** |
 | Avg Inference Latency | **0.007 ms / window** |
 | Test Suite | **23/23 passed** |

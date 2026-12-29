@@ -1,6 +1,11 @@
 import pytest
+
 from src.simulator.sensor_simulator import (
-    generate_reading, generate_sequence, FaultType, readings_to_numpy, SENSOR_CONFIGS
+    SENSOR_CONFIGS,
+    FaultType,
+    generate_reading,
+    generate_sequence,
+    readings_to_numpy,
 )
 
 

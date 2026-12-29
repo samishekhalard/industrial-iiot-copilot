@@ -1,13 +1,16 @@
+from typing import Dict, List, Optional
+
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-from typing import Dict, List, Optional
-import asyncio
 
-from src.simulator.sensor_simulator import (
-    generate_sequence, FaultType, readings_to_numpy, SENSOR_CONFIGS
-)
-from src.forecasting.lstm_model import SimpleLSTMAnomalyDetector, LSTMConfig
 from src.agent.root_cause_agent import AnomalyEvent, analyze_anomaly, rule_based_rca
+from src.forecasting.lstm_model import LSTMConfig, SimpleLSTMAnomalyDetector
+from src.simulator.sensor_simulator import (
+    SENSOR_CONFIGS,
+    FaultType,
+    generate_sequence,
+    readings_to_numpy,
+)
 
 app = FastAPI(
     title="Industrial IIoT Copilot",
@@ -144,7 +147,6 @@ def run_model_benchmark():
     )
 
     all_data = normal_seq + fault_seq
-    import numpy as np
     mat = np.column_stack([
         readings_to_numpy(all_data, s) for s in SENSOR_CONFIGS.keys()
     ])

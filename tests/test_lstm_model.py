@@ -1,6 +1,6 @@
-import pytest
 import numpy as np
-from src.forecasting.lstm_model import SimpleLSTMAnomalyDetector, LSTMConfig, AnomalyResult
+
+from src.forecasting.lstm_model import AnomalyResult, LSTMConfig, SimpleLSTMAnomalyDetector
 
 
 def make_normal_window(seq_len=32, n_features=5, seed=0):

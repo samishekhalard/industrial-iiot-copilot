@@ -5,8 +5,9 @@ Takes anomaly signals + recent sensor readings and generates
 a human-readable explanation + recommended action using Ollama.
 """
 
-from typing import TypedDict, Dict, Any, Optional, List
 from dataclasses import dataclass
+from typing import Any, Dict
+
 import httpx
 
 OLLAMA_URL = "http://localhost:11434"

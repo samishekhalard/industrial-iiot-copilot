@@ -1,5 +1,4 @@
-import pytest
-from src.agent.root_cause_agent import AnomalyEvent, rule_based_rca, build_rca_prompt
+from src.agent.root_cause_agent import AnomalyEvent, build_rca_prompt, rule_based_rca
 
 
 def make_event(fault_type="BEARING_WEAR", confidence=0.85):
